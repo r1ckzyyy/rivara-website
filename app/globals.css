@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-background: #f8fafc;
+  --color-foreground: #0f172a;
+  --color-accent: #f26722;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+::selection {
+  background-color: rgba(242, 103, 34, 0.15);
+  color: #0f172a;
+}
+
+/* ── Hero floating card levitation ── */
+@keyframes levitate-a {
+  0%, 100% { transform: translateY(0px) rotate(-4deg); }
+  50%       { transform: translateY(-12px) rotate(-4deg); }
+}
+@keyframes levitate-b {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-16px); }
+}
+@keyframes levitate-c {
+  0%, 100% { transform: translateY(0px) rotate(3deg); }
+  50%       { transform: translateY(-10px) rotate(3deg); }
+}
+
+.float-a { animation: levitate-a 6s ease-in-out infinite; }
+.float-b { animation: levitate-b 7s ease-in-out infinite 0.5s; }
+.float-c { animation: levitate-c 5.5s ease-in-out infinite 1s; }
+
+/* ── Hero background phone rotation ── */
+@keyframes phone-rotate {
+  0%   { transform: perspective(900px) rotateY(-18deg) rotateX(4deg) translateY(0px); }
+  50%  { transform: perspective(900px) rotateY(18deg)  rotateX(-4deg) translateY(-10px); }
+  100% { transform: perspective(900px) rotateY(-18deg) rotateX(4deg) translateY(0px); }
+}
+.phone-rotate { animation: phone-rotate 9s ease-in-out infinite; }
+
+@media (max-width: 1023px) {
+  .phone-rotate {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* ── Pulse dot ── */
+@keyframes pulse-ring {
+  0%   { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.pulse-ring { animation: pulse-ring 2s ease-out infinite; }
+
+/* ── Donut arc draw-in ── */
+@keyframes sweep {
+  from { stroke-dashoffset: 226; }
+  to   { stroke-dashoffset: 0; }
+}
+.donut-arc {
+  stroke-dasharray: 226;
+  stroke-dashoffset: 226;
+  animation: sweep 1.4s ease-out 0.6s forwards;
 }
